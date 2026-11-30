@@ -24,6 +24,10 @@ const NEXT: Record<string, { calc: string; label: string; post: string }> = {
   'delivery-profit':    { calc: 'menu-pricing',       label: 'Set delivery menu prices',                            post: 'how-much-does-doordash-take' },
   'catering-pricing':   { calc: 'recipe-cost',        label: 'Cost each dish on the catering menu',                 post: 'catering-pricing-offsite-events' },
   'turnover-cost':      { calc: 'labor-cost',         label: 'See the labor cost side',                             post: 'restaurant-turnover-cost-benchmarks' },
+  'cocktail-batch':     { calc: 'liquor-pour-cost',   label: 'Check the whole bar with Liquor Pour Cost',           post: 'how-to-price-a-cocktail' },
+  'wine-by-the-glass':  { calc: 'liquor-pour-cost',   label: 'Check the whole bar with Liquor Pour Cost',           post: 'pour-cost-benchmarks-by-category' },
+  'labor-schedule':     { calc: 'labor-cost',         label: 'Check what the week actually cost with Labor Cost',   post: 'splh-shift-cuts' },
+  'happy-hour':         { calc: 'menu-pricing',       label: 'Set the regular price with Menu Pricing',             post: 'bar-pour-cost-leaks' },
 };
 
 const pick = NEXT[slug];

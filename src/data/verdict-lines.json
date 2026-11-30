@@ -79,5 +79,25 @@
     "healthy": "Strong menu mix. Feature the Stars and leave them alone.",
     "watch": "Some dead weight. Rework the Puzzles, cut the Dogs.",
     "high": "Too many Dogs. Shorten the menu."
+  },
+  "cocktail-batch": {
+    "healthy": "Good build. Batch it and every one pours the same.",
+    "watch": "A little rich. Look at the modifiers before the price.",
+    "high": "This drink is priced like a favor. Raise it or trim the spec."
+  },
+  "wine-by-the-glass": {
+    "healthy": "Priced right. Mark the pour line so the glass stays at spec.",
+    "watch": "Close. A heavy pour or a dumped bottle tips this one over.",
+    "high": "The glass is underpriced for what the bottle costs. Raise it or pour less."
+  },
+  "labor-schedule": {
+    "healthy": "Good target. Write the schedule to these hours, not last week's.",
+    "watch": "A little rich for this concept. Look at the slow half of each shift.",
+    "high": "Too much labor for the sales. Cut hours before the week starts, not after."
+  },
+  "happy-hour": {
+    "healthy": "The crowd covers the discount. Keep counting so it stays that way.",
+    "watch": "Close to break-even. A slightly smaller discount would clear it.",
+    "high": "The discount is costing you money. Shrink it or move it to slower hours."
   }
 }
