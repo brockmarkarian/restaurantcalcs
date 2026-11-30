@@ -17,6 +17,8 @@ const RANGE: Record<string, string> = {
   'turnover-cost': 'Typical: 75–130%',
   'no-show-deposit': 'Typical: 5–15%',
   'menu-engineering': 'Stars + Puzzles over half',
+  'cocktail-batch': 'Healthy: 18–22%',
+  'wine-by-the-glass': 'Healthy: 28–32%',
 };
 
 const title = 'Free Restaurant Calculators, RestaurantCalcs';
@@ -33,6 +35,7 @@ const groups = [
       { slug: 'liquor-pour-cost', title: 'Liquor Pour Cost', desc: 'Aggregate or per-drink. Bottle math + spillage.', time: '3 min' },
       { slug: 'keg-cost', title: 'Draft Beer / Keg Cost', desc: 'Cost per pour, pour cost %, profit per keg.', time: '2 min' },
       { slug: 'fountain-cost', title: 'Fountain Drink / BIB Cost', desc: 'BIB yield + ice + free refills + cup. Real fountain pour cost.', time: '3 min' },
+      { slug: 'cocktail-batch', title: 'Batch Cocktail', desc: 'Cost per drink from the spec, then a batch sheet with dilution.', time: '4 min' },
     ],
   },
   {
@@ -45,6 +48,8 @@ const groups = [
       { slug: 'menu-engineering', title: 'Menu Engineering', desc: 'Star / Plowhorse / Puzzle / Dog matrix. Per-item classification.', time: '5 min' },
       { slug: 'delivery-profit', title: 'Delivery True-Profit', desc: 'DoorDash, UberEats, GrubHub net per order + reverse-solve price.', time: '4 min' },
       { slug: 'catering-pricing', title: 'Catering Pricing', desc: 'Per-head + labor + rentals + service charge legal split.', time: '5 min' },
+      { slug: 'wine-by-the-glass', title: 'Wine by the Glass', desc: 'Glass price from bottle cost, pour size and target pour cost.', time: '2 min' },
+      { slug: 'happy-hour', title: 'Happy Hour Break-Even', desc: 'Extra sales a discount needs to make the same profit.', time: '2 min' },
     ],
   },
   {
@@ -53,6 +58,7 @@ const groups = [
     calcs: [
       { slug: 'labor-cost', title: 'Labor Cost Percentage', desc: 'Concept-aware thresholds + SPLH benchmarks.', time: '2 min' },
       { slug: 'tip-pool', title: 'Tip Pool & Tip Out', desc: 'Hours, points, equal, or tip-out %. FLSA flags.', time: '3 min' },
+      { slug: 'labor-schedule', title: 'Labor Schedule Planner', desc: 'Hours to schedule from forecast sales. Lunch and dinner split.', time: '3 min' },
     ],
   },
   {

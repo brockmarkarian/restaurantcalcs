@@ -1,0 +1,517 @@
+---
+import ResultNext from '../../components/ResultNext.astro';
+import RelatedPosts from '../../components/RelatedPosts.astro';
+import CalcLayout from '../../layouts/CalcLayout.astro';
+import NextSteps from '../../components/NextSteps.astro';
+
+const title = 'Happy Hour Break-Even Calculator: Does the Discount Pay? | RestaurantCalcs';
+const description = 'See how many extra drinks or plates a happy hour discount has to sell just to make the same profit, the pour cost at the happy hour price, and whether your crowd covers it.';
+
+const faq = [
+  {
+    q: 'How do I know if happy hour is profitable?',
+    a: 'Compare profit, not sales. Profit per drink = price − cost. Multiply by how many you sell in that window. If you sell 40 drinks at $9 that cost $1.80, you make $288. At a $6 happy hour price you make $4.20 a drink, so you need about 69 drinks to make the same $288. If happy hour brings in fewer than that, the discount is costing you money.',
+  },
+  {
+    q: 'How many more drinks does happy hour need to sell?',
+    a: 'Drinks needed = drinks you sell now × (regular price − cost) ÷ (happy hour price − cost). The cheaper the drink is to make, the smaller the bump you need. The deeper the discount, the bigger it gets, and it climbs fast as the happy hour price gets close to cost.',
+  },
+  {
+    q: 'What does a discount do to pour cost?',
+    a: 'Pour cost = cost ÷ price, so cutting the price raises pour cost even though the drink costs the same to make. A $1.80 drink is a 20% pour cost at $9 and a 30% pour cost at $6. Liquor programs usually target 18 to 24% across the whole bar (Toast, BinWise), so a deep happy hour pulls the whole program up.',
+  },
+  {
+    q: 'Does this count the food people order during happy hour?',
+    a: 'No. It looks at the discounted item only. If happy hour guests also order full-price food or stay for dinner, that profit is real and can make up a gap. Run a plate through the same math if you discount food too, and watch your check average for the window before and after.',
+  },
+  {
+    q: 'Should I count drinks I would have sold anyway?',
+    a: 'Yes, that is the whole point of the regular count. The guests who would have come in and paid full price now pay less. That lost margin is what the extra drinks have to cover before happy hour makes you a dollar.',
+  },
+  {
+    q: 'Does this calculator save my data?',
+    a: 'No. Nothing is stored, transmitted, or tracked. The math runs in your browser and disappears when you close the tab. No signup, no email, no account.',
+  },
+];
+
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', '@id': 'https://restaurantcalcs.com/calculators/happy-hour/#webpage', url: 'https://restaurantcalcs.com/calculators/happy-hour/', name: title, description, isPartOf: { '@id': 'https://restaurantcalcs.com/#website' }, breadcrumb: { '@id': 'https://restaurantcalcs.com/calculators/happy-hour/#breadcrumb' }, inLanguage: 'en-US' },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', '@id': 'https://restaurantcalcs.com/calculators/happy-hour/#breadcrumb', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://restaurantcalcs.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Calculators', item: 'https://restaurantcalcs.com/' },
+    { '@type': 'ListItem', position: 3, name: 'Happy Hour Break-Even', item: 'https://restaurantcalcs.com/calculators/happy-hour/' },
+  ] },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': 'https://restaurantcalcs.com/calculators/happy-hour/#tool',
+    name: 'Happy Hour Break-Even Calculator',
+    description: 'Free web-based happy hour calculator. Regular price, happy hour price, cost and current volume give the drinks needed to match profit, the volume lift and the happy hour pour cost.',
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'Restaurant Management',
+    operatingSystem: 'Web',
+    browserRequirements: 'Requires JavaScript',
+    url: 'https://restaurantcalcs.com/calculators/happy-hour/',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    creator: { '@id': 'https://restaurantcalcs.com/#organization' },
+    author: { '@id': 'https://restaurantcalcs.com/#founder' },
+    isAccessibleForFree: true,
+  },
+  { '@context': 'https://schema.org', '@type': 'HowTo', name: 'How to find the happy hour break-even', totalTime: 'PT2M', supply: [
+    { '@type': 'HowToSupply', name: 'Regular price and happy hour price' },
+    { '@type': 'HowToSupply', name: 'Cost to make the drink or plate' },
+    { '@type': 'HowToSupply', name: 'How many you sell in that window now' },
+  ], step: [
+    { '@type': 'HowToStep', position: 1, name: 'Find profit now', text: 'Regular profit = (regular price − cost) × how many you sell in the window now.' },
+    { '@type': 'HowToStep', position: 2, name: 'Find happy hour profit per item', text: 'Happy hour price − cost.' },
+    { '@type': 'HowToStep', position: 3, name: 'Divide', text: 'Items needed = regular profit ÷ happy hour profit per item. Compare that to what the window actually sells.' },
+  ] },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+
+const scenarios = [
+  {
+    title: 'The $6 well drink',
+    setup: 'Well drinks are $9 and cost $1.80. The bar sells about 40 between 4 and 6. Owner wants a $6 happy hour.',
+    diagnosis: 'Profit now = $7.20 × 40 = $288. At $6 the drink makes $4.20, so it takes 69 drinks to match. That is 29 more, a 73% jump.',
+    fix: 'Ran it for four weeks and counted. The window averaged 75 drinks.',
+    outcome: 'Cleared the break-even by 6 drinks a day, and the 5:30 crowd started staying for dinner.',
+  },
+  {
+    title: 'Half-price apps',
+    setup: 'Wings are $14 and cost $4.20 to make. The kitchen sells 12 orders in the window. Half price is $7.',
+    diagnosis: 'Profit now = $9.80 × 12 = $117.60. At $7 the plate makes $2.80, so it takes 42 orders to match. That is 3.5 times the volume.',
+    fix: 'Moved to $10 wings instead of half price. Break-even dropped to 21 orders.',
+    outcome: 'The window sold 24 orders at $10. Still a deal on the menu, and it made money.',
+  },
+  {
+    title: 'The discount that went below cost',
+    setup: 'A $5 premium pint, keg cost works out to $1.90 a pint, regular price $8. Sells 30 in the window.',
+    diagnosis: 'Profit now = $6.10 × 30 = $183. At $5 the pint makes $3.10, so it takes 60 pints to match, double the volume. Pour cost at $5 is 38%.',
+    fix: 'Kept $5 on the house lager, which costs less, and put the premium pint at $6.50.',
+    outcome: 'Happy hour still had a $5 headline, and the premium tap stopped dragging the bar\'s pour cost up.',
+  },
+];
+
+const relatedCalcs = [
+  { slug: 'liquor-pour-cost', title: 'Liquor Pour Cost', desc: 'Pour cost for the whole bar.' },
+  { slug: 'menu-pricing', title: 'Menu Pricing', desc: 'Set the regular price.' },
+  { slug: 'break-even', title: 'Break-Even Revenue', desc: 'What the whole month has to sell.' },
+];
+---
+
+<CalcLayout {title} {description} {schema}>
+  <article class="calc-page">
+    <header class="calc-page__header">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/calculators/">Calculators</a><span aria-hidden="true">/</span><span>Happy Hour Break-Even</span></nav>
+      <h1 class="calc-page__title">Happy Hour Break-Even Calculator</h1>
+      <p class="calc-page__intro">
+        A discount only pays if it brings in enough extra sales. Put in the regular price, the happy hour price and what the item costs you, and it tells you <strong>how many you have to sell</strong> just to make the same profit you make now.
+      </p>
+    </header>
+
+    <section class="calc-grid">
+      <form class="calc-form" data-form>
+        <div class="form-intro">
+          <button type="button" class="form-intro__example" data-load-example>Try with example numbers</button>
+        </div>
+
+        <div class="form-row">
+          <label class="form-row__label" for="regular">Regular price</label>
+          <div class="input-shell">
+            <span class="input-shell__prefix">$</span>
+            <input id="regular" name="regular" type="number" inputmode="decimal" min="0" step="0.25" placeholder="9" autocomplete="off" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-row__label" for="hh">Happy hour price</label>
+          <div class="input-shell">
+            <span class="input-shell__prefix">$</span>
+            <input id="hh" name="hh" type="number" inputmode="decimal" min="0" step="0.25" placeholder="6" autocomplete="off" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="form-row__label" for="cost">What one costs you to make</label>
+          <div class="input-shell">
+            <span class="input-shell__prefix">$</span>
+            <input id="cost" name="cost" type="number" inputmode="decimal" min="0" step="0.01" placeholder="1.80" autocomplete="off" required />
+          </div>
+          <p class="form-row__hint">The pour or plate cost. The <a href="/calculators/liquor-pour-cost/">liquor pour cost</a> or <a href="/calculators/recipe-cost/">recipe cost</a> calculator will get you this number.</p>
+        </div>
+
+        <div class="form-row">
+          <label class="form-row__label" for="now">How many you sell in that window now</label>
+          <div class="input-shell">
+            <input id="now" name="now" type="number" inputmode="numeric" min="0" step="1" placeholder="40" autocomplete="off" required />
+            <span class="input-shell__suffix">a day</span>
+          </div>
+          <p class="form-row__hint">At full price, during the hours happy hour would run. Pull it from your POS.</p>
+        </div>
+
+        <details class="optional-fields">
+          <summary class="optional-fields__trigger">
+            <span class="optional-fields__icon" aria-hidden="true">+</span>
+            Check it against what happy hour actually sells (optional)
+          </summary>
+          <div class="optional-fields__body">
+            <div class="form-row">
+              <label class="form-row__label" for="expected">How many you sell (or expect) at happy hour</label>
+              <div class="input-shell">
+                <input id="expected" name="expected" type="number" inputmode="numeric" min="0" step="1" placeholder="60" autocomplete="off" />
+                <span class="input-shell__suffix">a day</span>
+              </div>
+              <p class="form-row__hint">We'll show whether it clears the break-even and what it does to profit each day.</p>
+            </div>
+          </div>
+        </details>
+
+        <p class="calc-form__live">
+          <span class="calc-form__live-dot" aria-hidden="true"></span>
+          <span>Updates live as you type. <strong>Nothing is saved or sent</strong>, the math runs in your browser.</span>
+        </p>
+      </form>
+
+      <aside class="calc-result">
+        <div class="calc-result__card" aria-live="polite" aria-atomic="true">
+          <div class="calc-result__head">
+            <span class="t-micro calc-result__label">You need to sell this many a day</span>
+            <span class="status-pill" data-status="empty">
+              <span class="status-pill__dot"></span><span data-status-label>Add your count</span>
+            </span>
+          </div>
+
+          <div class="calc-result__big">
+            <span class="result-num" data-counter>0</span>
+          </div>
+
+          <div class="calc-result__benchmark">
+            <span class="t-caption">More than you sell now</span>
+            <span class="t-caption num" data-lift></span>
+          </div>
+
+          <div class="calc-result__extras">
+            <div class="extras-row">
+              <span class="extras-row__label">Discount</span>
+              <span class="extras-row__value num" data-discount></span>
+            </div>
+            <div class="extras-row">
+              <span class="extras-row__label">Profit per item, regular vs happy hour</span>
+              <span class="extras-row__value num" data-margins></span>
+            </div>
+            <div class="extras-row">
+              <span class="extras-row__label">Pour or food cost at happy hour price</span>
+              <span class="extras-row__value num" data-hh-pc></span>
+            </div>
+            <div class="extras-row">
+              <span class="extras-row__label">Profit you make in that window now</span>
+              <span class="extras-row__value num" data-profit-now></span>
+            </div>
+            <div class="extras-row" data-expected-row hidden>
+              <span class="extras-row__label">Profit at your happy hour count</span>
+              <span class="extras-row__value num" data-profit-hh></span>
+            </div>
+          </div>
+
+          <button type="button" class="result-share" data-share-open aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+            Share these numbers
+          </button>
+          <ResultNext slug="happy-hour" />
+        </div>
+
+        <details class="show-math" data-math-wrap>
+          <summary class="show-math__trigger">
+            <span class="show-math__icon" aria-hidden="true">+</span>
+            Show your math
+          </summary>
+          <div class="show-math__body" data-math>
+            <p class="t-caption">Enter values above to see the calculation.</p>
+          </div>
+        </details>
+      </aside>
+    </section>
+
+    <NextSteps slug="happy-hour" />
+
+    <div class="calc-body">
+      <nav class="calc-toc" aria-label="On this page" data-toc hidden></nav>
+      <div class="calc-body__main" data-toc-root>
+      <section class="scenarios">
+        <p class="t-micro t-micro--saffron">Real scenarios</p>
+        <h2 class="scenarios__headline">Three happy hours, three different answers</h2>
+        <p class="t-body-large scenarios__intro">
+          A discount isn't good or bad. It's a bet on volume, and the math tells you how big the bet is.
+        </p>
+        <div class="scenarios__grid">
+          {scenarios.map((s, i) => (
+            <details class="scenario-card">
+              <summary class="scenario-card__summary"><span class="scenario-card__num num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="scenario-card__title">{s.title}</h3></summary>
+              <p class="scenario-card__setup">{s.setup}</p>
+              <div class="scenario-card__row"><span class="scenario-card__label">Diagnosis</span><p class="scenario-card__text">{s.diagnosis}</p></div>
+              <div class="scenario-card__row"><span class="scenario-card__label">Fix</span><p class="scenario-card__text">{s.fix}</p></div>
+              <div class="scenario-card__row scenario-card__row--outcome"><span class="scenario-card__label">Outcome</span><p class="scenario-card__text"><strong>{s.outcome}</strong></p></div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="essay">
+        <p class="essay__eyebrow t-micro t-micro--saffron">Why this matters</p>
+        <h2 class="essay__headline">A third off the price can take <em>73% more drinks</em>.</h2>
+        <div class="essay__body">
+          <p>
+            Happy hour feels like a small give. Take $3 off a $9 drink and it's a third off. But the drink still costs the same to make, so the profit doesn't drop by a third. On a drink that costs $1.80, it drops from $7.20 to $4.20. That's 42% less profit on every one you sell.
+          </p>
+          <p>
+            And the guests who would have come in anyway now pay less too. That's why the break-even jumps so fast. To make back the margin you gave the regulars, you need a lot of new people.
+          </p>
+          <p class="essay__pull">
+            Run the math before the chalkboard goes up. If the bump you need is bigger than the room can hold, change the discount, not the hours.
+          </p>
+          <p>
+            Cheap-to-make items carry a discount best. A well drink or a house draft can take a few dollars off and still clear. A premium pour or a plate with a heavy food cost can't, and those are the ones that turn happy hour into a giveaway.
+          </p>
+        </div>
+      </section>
+
+      <div class="container ad-wrap">
+        <aside class="ad-inline">
+          <span class="ad-inline__label">Advertisement</span>
+          <div class="ad-inline__inner">
+            <ins class="adsbygoogle"
+                 style="display:block"
+                 data-ad-client="ca-pub-6332696231897305"
+                 data-ad-slot="0000000000"
+                 data-ad-format="auto"
+                 data-full-width-responsive="true"
+                 data-adtest="on"></ins>
+            <script>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+          </div>
+        </aside>
+      </div>
+
+      <section class="operator-story">
+        <p class="essay__eyebrow t-micro t-micro--saffron">Same hand, different night</p>
+        <h2 class="essay__headline">A round on the house is <em>a discount too</em>.</h2>
+        <div class="essay__body">
+          <p>
+            On a slow Tuesday, the bartender buys a few regulars a round. It builds loyalty, and on a slow night it's a good call. On a busy Saturday, the same habit is a real cost line that nobody's tracking.
+          </p>
+          <p>
+            Happy hour is the same thing with a sign on it. A discount on a dead afternoon can bring in people who weren't coming. A discount on hours that were already busy just hands money to the people who were already there.
+          </p>
+          <p class="essay__pull">
+            Every discount needs a number to beat. If you never wrote one down, you can't tell if it's working.
+          </p>
+          <p>
+            What fixed the buybacks for us was a comp button in the POS and a daily dollar cap. Happy hour needs the same kind of check: count what the window sells, compare it to the break-even, and change the deal when it doesn't clear.
+          </p>
+          <div class="operator-byline">
+            <span class="operator-byline__dash">Signed</span>
+            <span class="operator-byline__name">Brock Markarian</span>
+            <span class="operator-byline__role">Founder · 5 yrs running a bar (Bartender → GM)</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="calc-faq">
+        <p class="t-micro t-micro--saffron">FAQ</p>
+        <h2 class="calc-faq__headline">Common questions</h2>
+        {faq.map((f, i) => (
+          <details class="calc-faq__item">
+            <summary class="calc-faq__q">
+              <span class="calc-faq__num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="calc-faq__qtext">{f.q}</span>
+              <span class="calc-faq__plus" aria-hidden="true">+</span>
+            </summary>
+            <p class="calc-faq__a">{f.a}</p>
+          </details>
+        ))}
+      </section>
+
+      <section class="cited-sources">
+        <p class="t-micro t-micro--saffron">Cited sources</p>
+        <ul>
+          <li><a href="https://pos.toasttab.com/blog/on-the-line/bar-menu-pricing" target="_blank" rel="noopener">Toast, Bar Menu Pricing and Pour Cost</a></li>
+          <li><a href="https://home.binwise.com/guides/bar-profitability" target="_blank" rel="noopener">BinWise, Bar Profitability Guide</a></li>
+          <li><a href="https://pos.toasttab.com/blog/on-the-line/bar-profit-margin" target="_blank" rel="noopener">Toast, Average Bar Profit Margin</a></li>
+        </ul>
+      </section>
+      </div>
+    </div>
+
+    <section class="related">
+      <h2 class="related__headline">Related calculators</h2>
+      <div class="related__grid">
+        {relatedCalcs.map((c, i) => (
+          <a href={`/calculators/${c.slug}/`} class="related-card">
+            <div class="related-card__top">
+              <span class="related-card__num num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="t-micro"><strong style="color:var(--color-saffron-text)">Free</strong> · 2 min</span>
+            </div>
+            <h3 class="related-card__title">{c.title}</h3>
+            <p class="t-body related-card__desc">{c.desc}</p>
+            <span class="related-card__arrow" aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <RelatedPosts slug="happy-hour" />
+  </article>
+</CalcLayout>
+
+<script>
+  const form = document.querySelector('[data-form]') as HTMLFormElement | null;
+  const counter = document.querySelector('[data-counter]') as HTMLElement | null;
+  const statusPill = document.querySelector('.status-pill') as HTMLElement | null;
+  const statusLabel = document.querySelector('[data-status-label]') as HTMLElement | null;
+  const liftEl = document.querySelector('[data-lift]') as HTMLElement | null;
+  const discountEl = document.querySelector('[data-discount]') as HTMLElement | null;
+  const marginsEl = document.querySelector('[data-margins]') as HTMLElement | null;
+  const hhPcEl = document.querySelector('[data-hh-pc]') as HTMLElement | null;
+  const profitNowEl = document.querySelector('[data-profit-now]') as HTMLElement | null;
+  const expectedRow = document.querySelector('[data-expected-row]') as HTMLElement | null;
+  const profitHhEl = document.querySelector('[data-profit-hh]') as HTMLElement | null;
+  const mathBody = document.querySelector('[data-math]') as HTMLElement | null;
+  const mathWrap = document.querySelector('[data-math-wrap]') as HTMLDetailsElement | null;
+
+  if (form && counter && statusPill && statusLabel && mathBody) {
+    let lastValue = 0;
+    let calcDebounce: number | null = null;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function fmtUSD(n: number): string {
+      const sign = n < 0 ? '-' : '';
+      return sign + '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function animateCounter(el: HTMLElement, from: number, to: number, duration = 800) {
+      if (reduced) { el.textContent = Math.round(to).toLocaleString('en-US'); return; }
+      const start = performance.now();
+      const ease = (t: number) => 1 - Math.pow(1 - t, 3);
+      function frame(now: number) {
+        const t = Math.min((now - start) / duration, 1);
+        el.textContent = Math.round(from + (to - from) * ease(t)).toLocaleString('en-US');
+        if (t < 1) requestAnimationFrame(frame);
+        else { el.classList.add('result-num--pulse'); setTimeout(() => el.classList.remove('result-num--pulse'), 320); }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function setStatus(key: string, label: string) {
+      statusPill!.dataset.status = key;
+      statusLabel!.textContent = label;
+    }
+
+    function num(name: string): number {
+      return parseFloat(String(new FormData(form!).get(name) || '0')) || 0;
+    }
+
+    function clear(msg: string) {
+      animateCounter(counter!, lastValue, 0, 400);
+      lastValue = 0;
+      setStatus('empty', 'Add your count');
+      [liftEl, discountEl, marginsEl, hhPcEl, profitNowEl].forEach((e) => { if (e) e.textContent = ''; });
+      if (expectedRow) expectedRow.hidden = true;
+      mathBody!.innerHTML = `<p class="t-caption">${msg}</p>`;
+    }
+
+    function calc() {
+      const regular = num('regular');
+      const hh = num('hh');
+      const cost = num('cost');
+      const now = Math.max(0, Math.round(num('now')));
+      const expectedRaw = String(new FormData(form!).get('expected') || '').trim();
+      const expected = Math.max(0, Math.round(parseFloat(expectedRaw) || 0));
+
+      if (regular <= 0 || hh <= 0 || cost < 0 || now <= 0) return clear('Enter values above to see the calculation.');
+      if (regular <= cost) return clear('The regular price is at or below cost, so there is no profit to protect. Check the numbers.');
+      if (hh <= cost) {
+        clear(`At ${fmtUSD(hh)} you lose ${fmtUSD(cost - hh)} on every one you sell. No amount of volume makes that back.`);
+        setStatus('critical', 'Below cost');
+        return;
+      }
+
+      const marginNow = regular - cost;
+      const marginHh = hh - cost;
+      const profitNow = marginNow * now;
+      const needed = Math.ceil(profitNow / marginHh - 1e-9);
+      const extra = needed - now;
+      const liftPct = (extra / now) * 100;
+      const discountPct = ((regular - hh) / regular) * 100;
+      const hhPc = (cost / hh) * 100;
+
+      animateCounter(counter!, lastValue, needed, 800);
+      lastValue = needed;
+
+      if (liftEl) liftEl.textContent = extra > 0 ? `+${extra} (${liftPct.toFixed(0)}% more)` : 'none, the price is not lower';
+      if (discountEl) discountEl.textContent = `${fmtUSD(regular - hh)} off (${discountPct.toFixed(0)}%)`;
+      if (marginsEl) marginsEl.textContent = `${fmtUSD(marginNow)} vs ${fmtUSD(marginHh)}`;
+      if (hhPcEl) hhPcEl.textContent = `${hhPc.toFixed(1)}% (was ${((cost / regular) * 100).toFixed(1)}%)`;
+      if (profitNowEl) profitNowEl.textContent = fmtUSD(profitNow);
+
+      let profitHh = 0;
+      if (expectedRaw !== '' && expectedRow && profitHhEl) {
+        profitHh = marginHh * expected;
+        const diff = profitHh - profitNow;
+        expectedRow.hidden = false;
+        profitHhEl.textContent = `${fmtUSD(profitHh)} (${diff >= 0 ? '+' : ''}${fmtUSD(diff)} a day)`;
+        profitHhEl.className = `extras-row__value num ${diff >= 0 ? 'is-good' : 'is-bad'}`;
+        if (expected >= needed) setStatus('healthy', 'Pays for itself');
+        else if (expected >= needed * 0.9) setStatus('watch', 'Close');
+        else setStatus('critical', 'Losing money');
+      } else {
+        if (expectedRow) expectedRow.hidden = true;
+        setStatus('empty', 'Add your count');
+      }
+
+      mathBody!.innerHTML = `
+        <table class="math-table" role="presentation">
+          <tr><td>Now: (${fmtUSD(regular)} − ${fmtUSD(cost)}) × ${now}</td><td class="num">${fmtUSD(profitNow)}</td></tr>
+          <tr class="math-table__step"><td>Happy hour profit per item: ${fmtUSD(hh)} − ${fmtUSD(cost)}</td><td class="num">${fmtUSD(marginHh)}</td></tr>
+          <tr class="math-table__step"><td>${fmtUSD(profitNow)} ÷ ${fmtUSD(marginHh)}</td><td class="num">${(profitNow / marginHh).toFixed(1)}</td></tr>
+          <tr class="math-table__final"><td>Sell this many to match today's profit</td><td class="num"><strong>${needed}</strong></td></tr>
+        </table>
+        <p class="t-caption math-note">
+          That's ${extra} more than the ${now} you sell now.
+          ${expectedRaw !== '' ? ` At ${expected} a day happy hour makes ${fmtUSD(profitHh)}, ${profitHh >= profitNow ? 'which clears it' : `${fmtUSD(profitNow - profitHh)} short of what you make now`}.` : ''}
+        </p>
+      `;
+
+      if (mathWrap && !mathWrap.open) mathWrap.open = true;
+    }
+
+    function debouncedCalc() {
+      if (calcDebounce !== null) clearTimeout(calcDebounce);
+      calcDebounce = window.setTimeout(calc, 250);
+    }
+
+    form.addEventListener('input', debouncedCalc);
+    form.addEventListener('change', debouncedCalc);
+    form.addEventListener('submit', (e) => { e.preventDefault(); if (calcDebounce !== null) clearTimeout(calcDebounce); calc(); });
+
+    function loadExample() {
+      (document.querySelector('#regular') as HTMLInputElement).value = '9';
+      (document.querySelector('#hh') as HTMLInputElement).value = '6';
+      (document.querySelector('#cost') as HTMLInputElement).value = '1.80';
+      (document.querySelector('#now') as HTMLInputElement).value = '40';
+      (document.querySelector('#expected') as HTMLInputElement).value = '60';
+      calc();
+    }
+    const loadExBtn = document.querySelector('[data-load-example]');
+    if (loadExBtn) loadExBtn.addEventListener('click', loadExample);
+    loadExample();
+  }
+</script>
+
+<style>
+  .calc-result__big { display: flex; align-items: baseline; justify-content: center; gap: 2px; margin-bottom: var(--space-5); }
+  .input-shell__suffix { padding: 0 var(--space-4) 0 0; font-family: var(--font-body); font-size: 0.875rem; font-weight: 500; color: var(--color-muted); flex-shrink: 0; }
+  .extras-row__value.is-good { color: #4a5826; }
+  .extras-row__value.is-bad { color: #c0392b; }
+  :global(.math-note) { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px dashed var(--color-border); color: var(--color-body); line-height: 1.5; }
+</style>

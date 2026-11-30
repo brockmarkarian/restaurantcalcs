@@ -251,7 +251,11 @@ const allSchema = schema
           { slug: 'turnover-cost', label: 'Turnover Cost', blurb: 'Per-departure cost with concept benchmarks.' },
           { slug: 'fountain-cost', label: 'Fountain Soda Margin', blurb: 'BIB syrup cost / free refill loss.' },
           { slug: 'delivery-profit', label: 'Third-Party Delivery', blurb: 'True cost after 30% platform commissions.' },
-          { slug: 'catering-pricing', label: 'Catering Pricing', blurb: 'Offsite event quote with labor + travel + tax.' }
+          { slug: 'catering-pricing', label: 'Catering Pricing', blurb: 'Offsite event quote with labor + travel + tax.' },
+          { slug: 'cocktail-batch', label: 'Batch Cocktail', blurb: 'Cost per drink, then scaled to a batch with dilution.' },
+          { slug: 'wine-by-the-glass', label: 'Wine by the Glass', blurb: 'Glass price from bottle cost and pour size.' },
+          { slug: 'labor-schedule', label: 'Labor Schedule Planner', blurb: 'Hours you can schedule from forecast sales.' },
+          { slug: 'happy-hour', label: 'Happy Hour Break-Even', blurb: 'Extra sales a discount needs to pay off.' }
         ];
 
         function rand(n) { return Math.floor(Math.random() * n); }
@@ -421,6 +425,22 @@ const allSchema = schema
                 <span class="nav-dd__item-title">Fountain Drink / BIB Cost</span>
                 <span class="nav-dd__item-desc">Pour cost on soda + sparkling drinks</span>
               </a>
+              <a href="/calculators/cocktail-batch/" class="nav-dd__item" role="menuitem">
+                <span class="nav-dd__item-title">Batch Cocktail</span>
+                <span class="nav-dd__item-desc">Cost per drink + batch with dilution</span>
+              </a>
+              <a href="/calculators/wine-by-the-glass/" class="nav-dd__item" role="menuitem">
+                <span class="nav-dd__item-title">Wine by the Glass</span>
+                <span class="nav-dd__item-desc">Glass price from the bottle cost</span>
+              </a>
+              <a href="/calculators/labor-schedule/" class="nav-dd__item" role="menuitem">
+                <span class="nav-dd__item-title">Labor Schedule Planner</span>
+                <span class="nav-dd__item-desc">Hours to schedule from forecast sales</span>
+              </a>
+              <a href="/calculators/happy-hour/" class="nav-dd__item" role="menuitem">
+                <span class="nav-dd__item-title">Happy Hour Break-Even</span>
+                <span class="nav-dd__item-desc">What a discount has to sell</span>
+              </a>
               <a href="/calculators/" class="nav-dd__all" role="menuitem">All calculators <span aria-hidden="true">→</span></a>
             </div>
           </details>
@@ -439,6 +459,7 @@ const allSchema = schema
       <option value="Menu Pricing"></option><option value="Liquor Pour Cost"></option><option value="Break-Even Revenue"></option><option value="Inventory Variance"></option>
       <option value="Prime Cost"></option><option value="Draft Beer / Keg Cost"></option><option value="No-Show & Deposit"></option><option value="Menu Engineering"></option>
       <option value="Delivery True-Profit"></option><option value="Catering Pricing"></option><option value="Employee Turnover Cost"></option><option value="Fountain Drink / BIB Cost"></option>
+      <option value="Batch Cocktail"></option><option value="Wine by the Glass"></option><option value="Labor Schedule Planner"></option><option value="Happy Hour Break-Even"></option>
     </datalist>
 
     <!-- Mobile drawer -->
@@ -470,6 +491,10 @@ const allSchema = schema
           <li><a href="/calculators/catering-pricing/" class="drawer__link">Catering Pricing</a></li>
           <li><a href="/calculators/turnover-cost/" class="drawer__link">Employee Turnover Cost</a></li>
           <li><a href="/calculators/fountain-cost/" class="drawer__link">Fountain Drink / BIB Cost</a></li>
+          <li><a href="/calculators/cocktail-batch/" class="drawer__link">Batch Cocktail</a></li>
+          <li><a href="/calculators/wine-by-the-glass/" class="drawer__link">Wine by the Glass</a></li>
+          <li><a href="/calculators/labor-schedule/" class="drawer__link">Labor Schedule Planner</a></li>
+          <li><a href="/calculators/happy-hour/" class="drawer__link">Happy Hour Break-Even</a></li>
           <li><a href="/calculators/" class="drawer__link drawer__link--all">All calculators <span aria-hidden="true">→</span></a></li>
         </ul>
 
@@ -600,7 +625,8 @@ const allSchema = schema
           'food-cost', 'recipe-cost', 'labor-cost', 'tip-pool',
           'menu-pricing', 'liquor-pour-cost', 'break-even', 'inventory-variance',
           'prime-cost', 'keg-cost', 'no-show-deposit', 'menu-engineering',
-          'delivery-profit', 'catering-pricing', 'turnover-cost', 'fountain-cost'
+          'delivery-profit', 'catering-pricing', 'turnover-cost', 'fountain-cost',
+          'cocktail-batch', 'wine-by-the-glass', 'labor-schedule', 'happy-hour'
         ];
         btns.forEach(function (btn) {
           btn.addEventListener('click', function () {

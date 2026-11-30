@@ -23,12 +23,16 @@ const calcs = [
   { slug: 'catering-pricing', title: 'Catering Pricing', desc: 'Per-head price + service charge + suggested gratuity. Operator margin protected.', time: '5 min', viz: 'catering' },
   { slug: 'turnover-cost', title: 'Employee Turnover Cost', desc: 'Annual cost of replacement hires. Industry runs 75-130% turnover.', time: '3 min', viz: 'turnover' },
   { slug: 'fountain-cost', title: 'Fountain Drink / BIB Cost', desc: 'BIB yield + ice + free refills + cup cost. Real pour cost on soda.', time: '3 min', viz: 'fountain' },
+  { slug: 'cocktail-batch', title: 'Batch Cocktail', desc: 'Cost per drink and pour cost from the spec, then scaled to a batch with dilution.', time: '4 min', viz: 'cocktail' },
+  { slug: 'wine-by-the-glass', title: 'Wine by the Glass', desc: 'Glass price from bottle cost, pour size and target pour cost.', time: '2 min', viz: 'wine' },
+  { slug: 'labor-schedule', title: 'Labor Schedule Planner', desc: 'Hours you can schedule from forecast sales and target labor %.', time: '3 min', viz: 'schedule' },
+  { slug: 'happy-hour', title: 'Happy Hour Break-Even', desc: 'Extra drinks or plates a discount has to sell to make the same profit.', time: '2 min', viz: 'happy-hour' },
 ];
 
 const groups = [
   { name: 'Food and menu', slugs: ['food-cost', 'recipe-cost', 'menu-pricing', 'menu-engineering', 'inventory-variance', 'catering-pricing'] },
-  { name: 'Bar', slugs: ['liquor-pour-cost', 'keg-cost', 'fountain-cost'] },
-  { name: 'Staff and business', slugs: ['labor-cost', 'tip-pool', 'prime-cost', 'break-even', 'delivery-profit', 'turnover-cost', 'no-show-deposit'] },
+  { name: 'Bar', slugs: ['liquor-pour-cost', 'keg-cost', 'fountain-cost', 'cocktail-batch', 'wine-by-the-glass', 'happy-hour'] },
+  { name: 'Staff and business', slugs: ['labor-cost', 'tip-pool', 'prime-cost', 'break-even', 'delivery-profit', 'turnover-cost', 'no-show-deposit', 'labor-schedule'] },
 ];
 const bySlug = Object.fromEntries(calcs.map((c) => [c.slug, c]));
 
@@ -200,7 +204,7 @@ const homepageSchema = [
   </section>
 
   <section class="container home-all" id="calculators" aria-labelledby="home-all-title">
-    <h2 class="home-all__title" id="home-all-title">All 16 calculators</h2>
+    <h2 class="home-all__title" id="home-all-title">All {calcs.length} calculators</h2>
     <div class="home-all__groups">
       {groups.map((g) => (
         <div class="home-group" data-home-group>
